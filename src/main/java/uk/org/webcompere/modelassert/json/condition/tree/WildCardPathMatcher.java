@@ -1,12 +1,11 @@
 package uk.org.webcompere.modelassert.json.condition.tree;
 
 import uk.org.webcompere.modelassert.json.PathWildCard;
-
 import java.util.List;
-
 import static uk.org.webcompere.modelassert.json.condition.tree.RegexPathMatcher.ANY_FIELD_PATTERN;
 
 public class WildCardPathMatcher implements PathMatcher {
+
     private PathWildCard pathWildCard;
 
     public WildCardPathMatcher(PathWildCard pathWildCard) {
@@ -15,30 +14,11 @@ public class WildCardPathMatcher implements PathMatcher {
 
     @Override
     public boolean matches(Location location, List<PathMatcher> remaining) {
-        switch (pathWildCard) {
-          case ANY:
-              return new RegexPathMatcher(ANY_FIELD_PATTERN).matches(location, remaining);
-          case ANY_SUBTREE:
-              Location currentLocation = location;
-              if (remaining.isEmpty()) {
-                  return true;
-              }
-              while (!currentLocation.isEmpty()) {
-                  if (PathMatcher.matchesTheRest(currentLocation, remaining)) {
-                      return true;
-                  }
-
-                  // otherwise, the subtree can absorb this level of the location and try again
-                  currentLocation = currentLocation.peelOffFirst();
-              }
-              return false;
-          default:
-              return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return pathWildCard.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

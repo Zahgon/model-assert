@@ -10,6 +10,7 @@ import uk.org.webcompere.modelassert.json.dsl.JsonNodeAssertDsl;
  * @param <T> the type of JSON that this asserts
  */
 public class HamcrestJsonAssertionBuilder<T> implements JsonNodeAssertDsl<HamcrestJsonAssertion<T>> {
+
     private HamcrestJsonAssertion<T> assertion;
 
     public HamcrestJsonAssertionBuilder(JsonProvider<T> provider) {
@@ -18,6 +19,6 @@ public class HamcrestJsonAssertionBuilder<T> implements JsonNodeAssertDsl<Hamcre
 
     @Override
     public HamcrestJsonAssertion<T> satisfies(Condition condition) {
-        return assertion.satisfies(condition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

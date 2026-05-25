@@ -7,6 +7,7 @@ import uk.org.webcompere.modelassert.json.Condition;
 import uk.org.webcompere.modelassert.json.Result;
 
 public class MatcherCondition implements Condition {
+
     private Matcher<JsonNode> matcher;
 
     public MatcherCondition(Matcher<JsonNode> matcher) {
@@ -21,12 +22,7 @@ public class MatcherCondition implements Condition {
      */
     @Override
     public Result test(JsonNode json) {
-        boolean result = matcher.matches(json);
-        StringDescription misMatchDescription = new StringDescription();
-        if (!result) {
-            matcher.describeMismatch(json, misMatchDescription);
-        }
-        return new Result(describe(), misMatchDescription.toString(), result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -36,8 +32,6 @@ public class MatcherCondition implements Condition {
      */
     @Override
     public String describe() {
-        StringDescription description = new StringDescription();
-        matcher.describeTo(description);
-        return description.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

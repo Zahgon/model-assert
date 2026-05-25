@@ -8,7 +8,9 @@ import uk.org.webcompere.modelassert.json.Result;
  * The assertion of some JSON at a node within the tree
  */
 public class JsonAt implements Condition {
+
     private String path;
+
     private Condition condition;
 
     /**
@@ -24,12 +26,11 @@ public class JsonAt implements Condition {
 
     @Override
     public Result test(JsonNode json) {
-        JsonNode node = json.at(path);
-        return condition.test(node).withPreCondition(path);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String describe() {
-        return "Path at " + path + " " + condition.describe();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

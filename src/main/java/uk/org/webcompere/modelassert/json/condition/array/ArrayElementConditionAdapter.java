@@ -8,6 +8,7 @@ import uk.org.webcompere.modelassert.json.Result;
  * Convert a normal element condition into an array element condition
  */
 public class ArrayElementConditionAdapter implements ArrayElementCondition {
+
     private Condition condition;
 
     public ArrayElementConditionAdapter(Condition condition) {
@@ -16,11 +17,11 @@ public class ArrayElementConditionAdapter implements ArrayElementCondition {
 
     @Override
     public Result test(JsonNode json, int arrayIndex) {
-        return condition.test(json);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String describe() {
-        return condition.describe();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

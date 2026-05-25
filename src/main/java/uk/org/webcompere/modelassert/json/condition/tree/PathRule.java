@@ -6,8 +6,11 @@ import uk.org.webcompere.modelassert.json.Condition;
  * Dictates a {@link TreeRule} that applies at a given path match and any operand for that rule
  */
 public class PathRule {
+
     private PathMatch pathMatch;
+
     private TreeRule rule;
+
     private Condition ruleCondition;
 
     /**
@@ -46,7 +49,7 @@ public class PathRule {
      * @return <code>true</code> when the rule applies
      */
     public boolean matches(Location location) {
-        return pathMatch.matches(location);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,7 +57,7 @@ public class PathRule {
      * @return the type of rule
      */
     public TreeRule getRule() {
-        return rule;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,11 +65,11 @@ public class PathRule {
      * @return condition
      */
     public Condition getRuleCondition() {
-        return ruleCondition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "at " + pathMatch + " " + rule + " " + (ruleCondition != null ? ruleCondition.describe() : "");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

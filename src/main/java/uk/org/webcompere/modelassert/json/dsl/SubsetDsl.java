@@ -7,6 +7,7 @@ import uk.org.webcompere.modelassert.json.Condition;
  * @param <A> the type of assertion
  */
 public class SubsetDsl<A> implements Satisfies<A> {
+
     private Satisfies<A> satisfies;
 
     public SubsetDsl(Satisfies<A> satisfies) {
@@ -21,6 +22,6 @@ public class SubsetDsl<A> implements Satisfies<A> {
      */
     @Override
     public A satisfies(Condition condition) {
-        return satisfies.satisfies(condition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

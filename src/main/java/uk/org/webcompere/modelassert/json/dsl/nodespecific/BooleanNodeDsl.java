@@ -10,13 +10,13 @@ import uk.org.webcompere.modelassert.json.dsl.Satisfies;
  * @param <A> the overall type of the assertion
  */
 public interface BooleanNodeDsl<A> extends Satisfies<A> {
+
     /**
      * Assert that the node is boolean true
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isTrue() {
-        return satisfies(new PredicateWrappedCondition("Boolean", JsonNode::isBoolean,
-                new HasValue<>(JsonNode::asBoolean, true)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -24,7 +24,6 @@ public interface BooleanNodeDsl<A> extends Satisfies<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isFalse() {
-        return satisfies(new PredicateWrappedCondition("Boolean", JsonNode::isBoolean,
-                new HasValue<>(JsonNode::asBoolean, false)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

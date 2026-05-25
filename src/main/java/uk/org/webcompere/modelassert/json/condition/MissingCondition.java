@@ -5,10 +5,10 @@ import uk.org.webcompere.modelassert.json.Condition;
 import uk.org.webcompere.modelassert.json.Result;
 
 public class MissingCondition implements Condition {
+
     private static final MissingCondition INSTANCE = new MissingCondition();
 
     private MissingCondition() {
-
     }
 
     /**
@@ -16,13 +16,12 @@ public class MissingCondition implements Condition {
      * @return the MissingCondition instnace
      */
     public static MissingCondition getInstance() {
-        return INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Result test(JsonNode json) {
-        return new Result(describe(), json != null ? json.getNodeType().toString() : "null",
-            json == null || json.isMissingNode());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -32,6 +31,6 @@ public class MissingCondition implements Condition {
      */
     @Override
     public String describe() {
-        return "missing";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

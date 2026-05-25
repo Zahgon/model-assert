@@ -1,7 +1,6 @@
 package uk.org.webcompere.modelassert.json.condition.tree;
 
 import uk.org.webcompere.modelassert.json.PathWildCard;
-
 import java.util.List;
 import java.util.regex.Pattern;
 
@@ -21,20 +20,7 @@ public interface PathMatcher {
      * @return a path matcher or {@link IllegalArgumentException} if not known
      */
     static PathMatcher of(Object value) {
-        if (value instanceof String) {
-            return new StringPathMatcher((String) value);
-        }
-
-        if (value instanceof PathWildCard) {
-            return new WildCardPathMatcher((PathWildCard) value);
-        }
-
-        if (value instanceof Pattern) {
-            return new RegexPathMatcher((Pattern) value);
-        }
-
-        throw new IllegalArgumentException("Unexpected path part: " + value +
-            ". Expecting String, Pattern or PathWildCard");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,13 +30,6 @@ public interface PathMatcher {
      * @return true if matches the remainder
      */
     static boolean matchesTheRest(Location location, List<PathMatcher> remaining) {
-        if (remaining.isEmpty() && location.isEmpty()) {
-            return true;
-        }
-        if (!location.isEmpty() && remaining.isEmpty()) {
-            return false;
-        }
-        return remaining.get(0)
-            .matches(location, remaining.subList(1, remaining.size()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

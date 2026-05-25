@@ -1,10 +1,10 @@
 package uk.org.webcompere.modelassert.json.condition.tree;
 
 import java.util.List;
-
 import static uk.org.webcompere.modelassert.json.condition.tree.PathMatcher.matchesTheRest;
 
 public class StringPathMatcher implements PathMatcher {
+
     private String value;
 
     public StringPathMatcher(String value) {
@@ -13,11 +13,11 @@ public class StringPathMatcher implements PathMatcher {
 
     @Override
     public boolean matches(Location location, List<PathMatcher> remaining) {
-        return value.equals(location.first()) && matchesTheRest(location.peelOffFirst(), remaining);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "\"" + value + "\"";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -5,6 +5,7 @@ import uk.org.webcompere.modelassert.json.condition.ConditionList;
 
 @FunctionalInterface
 public interface Satisfies<A> {
+
     /**
      * Add a condition that the input JSON must satisfy
      * @param condition the condition
@@ -18,6 +19,6 @@ public interface Satisfies<A> {
      * @return <code>this</code> for fluent calling
      */
     default A satisfies(ConditionList conditionList) {
-        return satisfies(conditionList.toCondition());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

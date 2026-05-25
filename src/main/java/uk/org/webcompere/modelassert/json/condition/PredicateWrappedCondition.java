@@ -3,7 +3,6 @@ package uk.org.webcompere.modelassert.json.condition;
 import com.fasterxml.jackson.databind.JsonNode;
 import uk.org.webcompere.modelassert.json.Condition;
 import uk.org.webcompere.modelassert.json.Result;
-
 import java.util.Optional;
 import java.util.function.Predicate;
 
@@ -12,8 +11,11 @@ import java.util.function.Predicate;
  * This can be used without a further condition, just to test the node type
  */
 public class PredicateWrappedCondition implements Condition {
+
     private Optional<Condition> delegate;
+
     private Predicate<JsonNode> typeDetector;
+
     private String typeName;
 
     /**
@@ -47,14 +49,7 @@ public class PredicateWrappedCondition implements Condition {
      */
     @Override
     public Result test(JsonNode json) {
-        if (json == null) {
-            return new Result(describe(), "<null>", false);
-        }
-        if (!typeDetector.test(json)) {
-            return new Result(describe(), json.getNodeType().toString(), false);
-        }
-        return delegate.map(del -> del.test(json))
-                .orElse(new Result(describe(), json.getNodeType().toString(), true));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,6 +59,6 @@ public class PredicateWrappedCondition implements Condition {
      */
     @Override
     public String describe() {
-        return typeName + " node" + delegate.map(del -> " " + del.describe()).orElse("");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

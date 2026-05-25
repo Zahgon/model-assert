@@ -13,13 +13,14 @@ import uk.org.webcompere.modelassert.json.dsl.Satisfies;
  * @param <A> the assertion type
  */
 public interface ArrayNodeDsl<A> extends Satisfies<A>, Sizeable<A> {
+
     /**
      * Assert that the value is an array, meeting an additional condition
      * @param condition the number condition
      * @return the assertion for fluent assertions, with this condition added
      */
     default A satisfiesArrayCondition(Condition condition) {
-        return satisfies(new PredicateWrappedCondition("Array", JsonNode::isArray, condition));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -29,7 +30,7 @@ public interface ArrayNodeDsl<A> extends Satisfies<A>, Sizeable<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isArrayContaining(Object first, Object... rest) {
-        return satisfiesArrayCondition(ArrayContains.containsValues(first, rest));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -39,7 +40,7 @@ public interface ArrayNodeDsl<A> extends Satisfies<A>, Sizeable<A> {
      * @see ConditionList
      */
     default A isArrayContaining(ConditionList conditions) {
-        return satisfiesArrayCondition(ArrayContains.containsValues(conditions));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -49,7 +50,7 @@ public interface ArrayNodeDsl<A> extends Satisfies<A>, Sizeable<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isArrayContainingExactly(Object first, Object... rest) {
-        return satisfiesArrayCondition(ArrayContains.containsValuesExactly(first, rest));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -59,7 +60,7 @@ public interface ArrayNodeDsl<A> extends Satisfies<A>, Sizeable<A> {
      * @see ConditionList
      */
     default A isArrayContainingExactly(ConditionList conditions) {
-        return satisfiesArrayCondition(ArrayContains.containsValuesExactly(conditions));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -69,8 +70,7 @@ public interface ArrayNodeDsl<A> extends Satisfies<A>, Sizeable<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isArrayContainingExactlyInAnyOrder(Object first, Object... rest) {
-        return satisfiesArrayCondition(new HasSize(1 + rest.length)
-            .and(ArrayContains.containsValues(first, rest)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,7 +80,6 @@ public interface ArrayNodeDsl<A> extends Satisfies<A>, Sizeable<A> {
      * @see ConditionList
      */
     default A isArrayContainingExactlyInAnyOrder(ConditionList conditions) {
-        return satisfiesArrayCondition(new HasSize(conditions.getConditionList().size())
-            .and(ArrayContains.containsValues(conditions)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

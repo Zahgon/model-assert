@@ -6,7 +6,6 @@ import uk.org.webcompere.modelassert.json.condition.HasSize;
 import uk.org.webcompere.modelassert.json.condition.ObjectContainsKeys;
 import uk.org.webcompere.modelassert.json.condition.PredicateWrappedCondition;
 import uk.org.webcompere.modelassert.json.dsl.Satisfies;
-
 import static uk.org.webcompere.modelassert.json.condition.Not.not;
 
 /**
@@ -14,13 +13,14 @@ import static uk.org.webcompere.modelassert.json.condition.Not.not;
  * @param <A> the assertion type
  */
 public interface ObjectNodeDsl<A> extends Satisfies<A>, Sizeable<A> {
+
     /**
      * Assert that the value is an object, meeting an additional condition
      * @param condition the number condition
      * @return the assertion for fluent assertions, with this condition added
      */
     default A satisfiesObjectCondition(Condition condition) {
-        return satisfies(new PredicateWrappedCondition("Object", JsonNode::isObject, condition));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -29,7 +29,7 @@ public interface ObjectNodeDsl<A> extends Satisfies<A>, Sizeable<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A containsKey(String key) {
-        return satisfiesObjectCondition(new ObjectContainsKeys(key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -38,7 +38,7 @@ public interface ObjectNodeDsl<A> extends Satisfies<A>, Sizeable<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A doesNotContainKey(String key) {
-        return satisfiesObjectCondition(not(new ObjectContainsKeys(key)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -48,7 +48,7 @@ public interface ObjectNodeDsl<A> extends Satisfies<A>, Sizeable<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A containsKeys(String key, String... keys) {
-        return satisfiesObjectCondition(new ObjectContainsKeys(key, keys));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,7 +58,7 @@ public interface ObjectNodeDsl<A> extends Satisfies<A>, Sizeable<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A doesNotContainKeys(String key, String... keys) {
-        return satisfiesObjectCondition(not(new ObjectContainsKeys(key, keys)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,7 +70,7 @@ public interface ObjectNodeDsl<A> extends Satisfies<A>, Sizeable<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A containsKeysExactly(String key, String... keys) {
-        return satisfiesObjectCondition(new ObjectContainsKeys(true, key, keys));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,7 +80,6 @@ public interface ObjectNodeDsl<A> extends Satisfies<A>, Sizeable<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A containsKeysExactlyInAnyOrder(String key, String... keys) {
-        return satisfiesObjectCondition(new HasSize(1 + keys.length)
-            .and(new ObjectContainsKeys(key, keys)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

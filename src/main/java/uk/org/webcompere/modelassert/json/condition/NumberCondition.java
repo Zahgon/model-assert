@@ -3,7 +3,6 @@ package uk.org.webcompere.modelassert.json.condition;
 import com.fasterxml.jackson.databind.JsonNode;
 import uk.org.webcompere.modelassert.json.Condition;
 import uk.org.webcompere.modelassert.json.Result;
-
 import java.util.Arrays;
 
 /**
@@ -11,7 +10,9 @@ import java.util.Arrays;
  * @param <N> the type of number being compared with
  */
 public class NumberCondition<N extends Number> implements Condition {
+
     public enum Comparison {
+
         NONE("correct type", new Comparison[0]),
         EQUAL_TO("equal to", new Comparison[0]),
         GREATER_THAN("greater than", new Comparison[0]),
@@ -20,6 +21,7 @@ public class NumberCondition<N extends Number> implements Condition {
         LESS_THAN_OR_EQUAL("less than or equal to", new Comparison[] { LESS_THAN, EQUAL_TO });
 
         private String name;
+
         private Comparison[] alternatives;
 
         Comparison(String name, Comparison[] alternatives) {
@@ -29,7 +31,9 @@ public class NumberCondition<N extends Number> implements Condition {
     }
 
     private Comparison comparison;
+
     private N expected;
+
     private Class<? extends Number> requiredType;
 
     /**
@@ -57,7 +61,7 @@ public class NumberCondition<N extends Number> implements Condition {
 
     @Override
     public Result test(JsonNode json) {
-        return new Result(describe(), json.asText(), nodePasses(json));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean nodePasses(JsonNode json) {
@@ -138,6 +142,6 @@ public class NumberCondition<N extends Number> implements Condition {
 
     @Override
     public String describe() {
-        return "is " + requiredType.getTypeName() + " " + comparison.name + " " + expected;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -5,10 +5,10 @@ import uk.org.webcompere.modelassert.json.Condition;
 import uk.org.webcompere.modelassert.json.Result;
 
 public class NullCondition implements Condition {
+
     private static final NullCondition INSTANCE = new NullCondition();
 
     private NullCondition() {
-
     }
 
     /**
@@ -16,12 +16,12 @@ public class NullCondition implements Condition {
      * @return the NullCondition instnace
      */
     public static NullCondition getInstance() {
-        return INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Result test(JsonNode json) {
-        return new Result("null", json.getNodeType().toString(), json.isNull());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -31,6 +31,6 @@ public class NullCondition implements Condition {
      */
     @Override
     public String describe() {
-        return "JSON must be null";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

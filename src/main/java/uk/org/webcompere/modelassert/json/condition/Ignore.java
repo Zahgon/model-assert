@@ -11,11 +11,11 @@ public class Ignore implements Condition {
 
     @Override
     public Result test(JsonNode json) {
-        return new Result(describe(), "", true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String describe() {
-        return "Ignored";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

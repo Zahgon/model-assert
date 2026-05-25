@@ -2,10 +2,8 @@ package uk.org.webcompere.modelassert.json.dsl.nodespecific.tree;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import uk.org.webcompere.modelassert.json.condition.tree.TreeComparisonCondition;
-
 import java.io.File;
 import java.nio.file.Path;
-
 import static uk.org.webcompere.modelassert.json.JsonProviders.*;
 
 /**
@@ -27,7 +25,7 @@ public interface IsEqualToDsl<A> {
      * @return the assertion for fluent comparison
      */
     default A isEqualTo(JsonNode tree) {
-        return isEqualTo(TreeComparisonCondition.isEqualTo(tree));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -36,7 +34,7 @@ public interface IsEqualToDsl<A> {
      * @return the assertion for fluent comparison
      */
     default A isEqualTo(String json) {
-        return isEqualTo(TreeComparisonCondition.isEqualTo(json, jsonStringProvider()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -45,7 +43,7 @@ public interface IsEqualToDsl<A> {
      * @return the assertion for fluent comparison
      */
     default A isEqualTo(Object object) {
-        return isEqualTo(TreeComparisonCondition.isEqualTo(object, jsonObjectProvider()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,7 +52,7 @@ public interface IsEqualToDsl<A> {
      * @return the assertion for fluent comparison
      */
     default A isEqualTo(File json) {
-        return isEqualTo(TreeComparisonCondition.isEqualTo(json, jsonFileProvider()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,7 +61,7 @@ public interface IsEqualToDsl<A> {
      * @return the assertion for fluent comparison
      */
     default A isEqualTo(Path json) {
-        return isEqualTo(TreeComparisonCondition.isEqualTo(json, jsonPathProvider()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,7 +77,7 @@ public interface IsEqualToDsl<A> {
      * @return the assertion for fluent comparison
      */
     default A isNotEqualTo(JsonNode tree) {
-        return isNotEqualTo(TreeComparisonCondition.isEqualTo(tree));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,7 +86,7 @@ public interface IsEqualToDsl<A> {
      * @return the assertion for fluent comparison
      */
     default A isNotEqualTo(String json) {
-        return isNotEqualTo(TreeComparisonCondition.isEqualTo(json, jsonStringProvider()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,7 +95,7 @@ public interface IsEqualToDsl<A> {
      * @return the assertion for fluent comparison
      */
     default A isNotEqualTo(File json) {
-        return isNotEqualTo(TreeComparisonCondition.isEqualTo(json, jsonFileProvider()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,7 +104,7 @@ public interface IsEqualToDsl<A> {
      * @return the assertion for fluent comparison
      */
     default A isNotEqualTo(Path json) {
-        return isNotEqualTo(TreeComparisonCondition.isEqualTo(json, jsonPathProvider()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,7 +113,7 @@ public interface IsEqualToDsl<A> {
      * @return the assertion for fluent comparison
      */
     default A isEqualToYaml(String yaml) {
-        return isEqualTo(TreeComparisonCondition.isEqualTo(yaml, yamlStringProvider()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,7 +122,7 @@ public interface IsEqualToDsl<A> {
      * @return the assertion for fluent comparison
      */
     default A isEqualToYaml(File yaml) {
-        return isEqualTo(TreeComparisonCondition.isEqualTo(yaml, yamlFileProvider()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,7 +131,7 @@ public interface IsEqualToDsl<A> {
      * @return the assertion for fluent comparison
      */
     default A isEqualToYaml(Path yaml) {
-        return isEqualTo(TreeComparisonCondition.isEqualTo(yaml, yamlPathProvider()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,7 +140,7 @@ public interface IsEqualToDsl<A> {
      * @return the assertion for fluent comparison
      */
     default A isNotEqualToYaml(String yaml) {
-        return isNotEqualTo(TreeComparisonCondition.isEqualTo(yaml, yamlStringProvider()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,7 +149,7 @@ public interface IsEqualToDsl<A> {
      * @return the assertion for fluent comparison
      */
     default A isNotEqualToYaml(File yaml) {
-        return isNotEqualTo(TreeComparisonCondition.isEqualTo(yaml, yamlFileProvider()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -160,6 +158,6 @@ public interface IsEqualToDsl<A> {
      * @return the assertion for fluent comparison
      */
     default A isNotEqualToYaml(Path yaml) {
-        return isNotEqualTo(TreeComparisonCondition.isEqualTo(yaml, yamlPathProvider()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

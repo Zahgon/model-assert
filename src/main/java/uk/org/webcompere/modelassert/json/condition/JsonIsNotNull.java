@@ -5,6 +5,7 @@ import uk.org.webcompere.modelassert.json.Condition;
 import uk.org.webcompere.modelassert.json.Result;
 
 public class JsonIsNotNull implements Condition {
+
     /**
      * Execute the test of the condition
      *
@@ -13,7 +14,7 @@ public class JsonIsNotNull implements Condition {
      */
     @Override
     public Result test(JsonNode json) {
-        return new Result(describe(), json == null ? "null" : "non null", json != null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -23,6 +24,6 @@ public class JsonIsNotNull implements Condition {
      */
     @Override
     public String describe() {
-        return "Json is not null";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

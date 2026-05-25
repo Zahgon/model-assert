@@ -2,7 +2,6 @@ package uk.org.webcompere.modelassert.json.dsl.nodespecific;
 
 import uk.org.webcompere.modelassert.json.condition.NumberCondition;
 import uk.org.webcompere.modelassert.json.dsl.Satisfies;
-
 import static uk.org.webcompere.modelassert.json.condition.Not.not;
 import static uk.org.webcompere.modelassert.json.condition.NumberCondition.Comparison.*;
 
@@ -18,7 +17,7 @@ public interface NumberNodeDsl<A> extends Satisfies<A>, NumberComparisonDsl<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isGreaterThanInt(int number) {
-        return satisfiesNumberCondition(new NumberCondition<>(Integer.class, number, GREATER_THAN));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -27,7 +26,7 @@ public interface NumberNodeDsl<A> extends Satisfies<A>, NumberComparisonDsl<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isGreaterThanDouble(double number) {
-        return satisfiesNumberCondition(new NumberCondition<>(Double.class, number, GREATER_THAN));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -36,7 +35,7 @@ public interface NumberNodeDsl<A> extends Satisfies<A>, NumberComparisonDsl<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isGreaterThanOrEqualToDouble(double number) {
-        return satisfiesNumberCondition(new NumberCondition<>(Double.class, number, GREATER_THAN_OR_EQUAL));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -45,7 +44,7 @@ public interface NumberNodeDsl<A> extends Satisfies<A>, NumberComparisonDsl<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isGreaterThanOrEqualToInt(int number) {
-        return satisfiesNumberCondition(new NumberCondition<>(Integer.class, number, GREATER_THAN_OR_EQUAL));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,7 +53,7 @@ public interface NumberNodeDsl<A> extends Satisfies<A>, NumberComparisonDsl<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isGreaterThanLong(long number) {
-        return satisfiesNumberCondition(new NumberCondition<>(Long.class, number, GREATER_THAN));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,7 +62,7 @@ public interface NumberNodeDsl<A> extends Satisfies<A>, NumberComparisonDsl<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isGreaterThanOrEqualToLong(long number) {
-        return satisfiesNumberCondition(new NumberCondition<>(Long.class, number, GREATER_THAN_OR_EQUAL));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,7 +71,7 @@ public interface NumberNodeDsl<A> extends Satisfies<A>, NumberComparisonDsl<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isLessThanOrEqualToInt(int number) {
-        return satisfiesNumberCondition(new NumberCondition<>(Integer.class, number, LESS_THAN_OR_EQUAL));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,7 +80,7 @@ public interface NumberNodeDsl<A> extends Satisfies<A>, NumberComparisonDsl<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isLessThanOrEqualToLong(long number) {
-        return satisfiesNumberCondition(new NumberCondition<>(Long.class, number, LESS_THAN_OR_EQUAL));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,7 +89,7 @@ public interface NumberNodeDsl<A> extends Satisfies<A>, NumberComparisonDsl<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isLessThanOrEqualToDouble(double number) {
-        return satisfiesNumberCondition(new NumberCondition<>(Double.class, number, LESS_THAN_OR_EQUAL));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,7 +98,7 @@ public interface NumberNodeDsl<A> extends Satisfies<A>, NumberComparisonDsl<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isNumberEqualTo(Number number) {
-        return satisfiesNumberCondition(new NumberCondition<>(number, EQUAL_TO));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,7 +107,7 @@ public interface NumberNodeDsl<A> extends Satisfies<A>, NumberComparisonDsl<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isNumberNotEqualTo(Number number) {
-        return satisfiesNumberCondition(not(new NumberCondition<>(number, EQUAL_TO)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,7 +116,7 @@ public interface NumberNodeDsl<A> extends Satisfies<A>, NumberComparisonDsl<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isLessThanInt(int number) {
-        return satisfiesNumberCondition(new NumberCondition<>(Integer.class, number, LESS_THAN));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,7 +125,7 @@ public interface NumberNodeDsl<A> extends Satisfies<A>, NumberComparisonDsl<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isLessThanLong(long number) {
-        return satisfiesNumberCondition(new NumberCondition<>(Long.class, number, LESS_THAN));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,7 +134,7 @@ public interface NumberNodeDsl<A> extends Satisfies<A>, NumberComparisonDsl<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isLessThanDouble(double number) {
-        return satisfiesNumberCondition(new NumberCondition<>(Double.class, number, LESS_THAN));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -143,7 +142,7 @@ public interface NumberNodeDsl<A> extends Satisfies<A>, NumberComparisonDsl<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isInteger() {
-        return satisfiesNumberCondition(new NumberCondition<>(Integer.class, 0, NONE));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,7 +150,7 @@ public interface NumberNodeDsl<A> extends Satisfies<A>, NumberComparisonDsl<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isLong() {
-        return satisfiesNumberCondition(new NumberCondition<>(Long.class, 0L, NONE));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,6 +158,6 @@ public interface NumberNodeDsl<A> extends Satisfies<A>, NumberComparisonDsl<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isDouble() {
-        return satisfiesNumberCondition(new NumberCondition<>(Double.class, 0d, NONE));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -2,7 +2,6 @@ package uk.org.webcompere.modelassert.json;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import org.opentest4j.AssertionFailedError;
-
 import java.io.IOException;
 
 /**
@@ -11,6 +10,7 @@ import java.io.IOException;
  */
 @FunctionalInterface
 public interface JsonProvider<T> {
+
     /**
      * Convert the input object into JSON
      * @param json the json source
@@ -26,13 +26,6 @@ public interface JsonProvider<T> {
      * @return the loaded {@link JsonNode} or an assertion failure if the load failed, or the input is null
      */
     default JsonNode jsonFrom(T item) {
-        if (item == null) {
-            return null;
-        }
-        try {
-            return from((T)item);
-        } catch (ClassCastException | IOException e) {
-            throw new AssertionFailedError("Cannot read json of actual", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

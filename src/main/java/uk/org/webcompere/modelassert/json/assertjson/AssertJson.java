@@ -12,6 +12,7 @@ import uk.org.webcompere.modelassert.json.impl.CoreJsonAssertion;
  * @param <T> the type of JSON source passed in
  */
 public class AssertJson<T> extends CoreJsonAssertion<T, AssertJson<T>> {
+
     private JsonNode converted;
 
     /**
@@ -21,20 +22,11 @@ public class AssertJson<T> extends CoreJsonAssertion<T, AssertJson<T>> {
      */
     public AssertJson(JsonProvider<T> jsonProvider, T source) {
         super(jsonProvider);
-
         converted = jsonProvider.jsonFrom(source);
     }
 
     @Override
     public AssertJson<T> satisfies(Condition condition) {
-        // execute this comparison
-        Result result = condition.test(converted);
-        if (!result.isPassed()) {
-            throw new AssertionFailedError("Expected: " + condition.describe() +
-                    "\n     but: " + result.getCondition() + " was " + result.getWas(),
-                    result.getCondition(), result.getWas());
-        }
-
-        return super.satisfies(condition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

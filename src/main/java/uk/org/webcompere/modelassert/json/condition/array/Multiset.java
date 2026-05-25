@@ -9,13 +9,14 @@ import java.util.stream.Stream;
  * @param <T> the type of value in the set
  */
 public class Multiset<T> {
+
     private Map<T, Integer> items = new HashMap<>();
 
     public void add(T item) {
-        items.merge(item, 1, Integer::sum);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Stream<Map.Entry<T, Integer>> entries() {
-        return items.entrySet().stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

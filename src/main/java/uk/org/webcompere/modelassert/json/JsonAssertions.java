@@ -3,10 +3,8 @@ package uk.org.webcompere.modelassert.json;
 import com.fasterxml.jackson.databind.JsonNode;
 import uk.org.webcompere.modelassert.json.assertjson.AssertJson;
 import uk.org.webcompere.modelassert.json.hamcrest.HamcrestJsonAssertionBuilder;
-
 import java.io.File;
 import java.nio.file.Path;
-
 import static uk.org.webcompere.modelassert.json.JsonProviders.*;
 
 /**
@@ -20,7 +18,7 @@ public final class JsonAssertions {
      * @return an {@link AssertJson} object for adding assertions to
      */
     public static AssertJson<String> assertJson(String json) {
-        return new AssertJson<>(jsonStringProvider(), json);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -29,7 +27,7 @@ public final class JsonAssertions {
      * @return an {@link AssertJson} object for adding assertions to
      */
     public static AssertJson<JsonNode> assertJson(JsonNode jsonNode) {
-        return new AssertJson<>(node -> node, jsonNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -38,7 +36,7 @@ public final class JsonAssertions {
      * @return an {@link AssertJson} object for adding assertions to
      */
     public static AssertJson<File> assertJson(File file) {
-        return new AssertJson<>(jsonFileProvider(), file);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -47,7 +45,7 @@ public final class JsonAssertions {
      * @return an {@link AssertJson} object for adding assertions to
      */
     public static AssertJson<File> assertJson(Path path) {
-        return assertJson(path.toFile());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,7 +54,7 @@ public final class JsonAssertions {
      * @return an {@link AssertJson} object for adding assertions to
      */
     public static AssertJson<Object> assertJson(Object object) {
-        return new AssertJson<>(jsonObjectProvider(), object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,7 +62,7 @@ public final class JsonAssertions {
      * @return the matcher
      */
     public static HamcrestJsonAssertionBuilder<String> json() {
-        return new HamcrestJsonAssertionBuilder<>(jsonStringProvider());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,7 +70,7 @@ public final class JsonAssertions {
      * @return the matcher
      */
     public static HamcrestJsonAssertionBuilder<Object> jsonObject() {
-        return new HamcrestJsonAssertionBuilder<>(jsonObjectProvider());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,7 +78,7 @@ public final class JsonAssertions {
      * @return the matcher
      */
     public static HamcrestJsonAssertionBuilder<JsonNode> jsonNode() {
-        return new HamcrestJsonAssertionBuilder<>(node -> node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,7 +86,7 @@ public final class JsonAssertions {
      * @return the matcher
      */
     public static HamcrestJsonAssertionBuilder<File> jsonFile() {
-        return new HamcrestJsonAssertionBuilder<>(jsonFileProvider());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,7 +94,7 @@ public final class JsonAssertions {
      * @return the matcher
      */
     public static HamcrestJsonAssertionBuilder<Path> jsonFilePath() {
-        return new HamcrestJsonAssertionBuilder<>(jsonPathProvider());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -105,7 +103,7 @@ public final class JsonAssertions {
      * @return an {@link AssertJson} object for adding assertions to
      */
     public static AssertJson<String> assertYaml(String yaml) {
-        return new AssertJson<>(yamlStringProvider(), yaml);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -114,7 +112,7 @@ public final class JsonAssertions {
      * @return an {@link AssertJson} object for adding assertions to
      */
     public static AssertJson<File> assertYaml(File file) {
-        return new AssertJson<>(yamlFileProvider(), file);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -123,7 +121,7 @@ public final class JsonAssertions {
      * @return an {@link AssertJson} object for adding assertions to
      */
     public static AssertJson<Path> assertYaml(Path path) {
-        return new AssertJson<>(yamlPathProvider(), path);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,7 +129,7 @@ public final class JsonAssertions {
      * @return the matcher
      */
     public static HamcrestJsonAssertionBuilder<String> yaml() {
-        return new HamcrestJsonAssertionBuilder<>(yamlStringProvider());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -139,7 +137,7 @@ public final class JsonAssertions {
      * @return the matcher
      */
     public static HamcrestJsonAssertionBuilder<File> yamlFile() {
-        return new HamcrestJsonAssertionBuilder<>(yamlFileProvider());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -147,6 +145,6 @@ public final class JsonAssertions {
      * @return the matcher
      */
     public static HamcrestJsonAssertionBuilder<Path> yamlFilePath() {
-        return new HamcrestJsonAssertionBuilder<>(yamlPathProvider());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

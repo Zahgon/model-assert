@@ -14,6 +14,7 @@ import uk.org.webcompere.modelassert.json.dsl.nodespecific.NumberComparisonDsl;
  * A size condition - works out the size of the target
  */
 public class HasSize implements Condition {
+
     private Condition sizeCondition;
 
     public HasSize(int requiredSize) {
@@ -31,26 +32,13 @@ public class HasSize implements Condition {
      * @return a {@link NumberComparisonDsl} for stipulating the size
      */
     public static <A> NumberComparisonDsl<A> sizeOf(Satisfies<A> parentAssertion) {
-        return condition -> parentAssertion.satisfies(new HasSize(condition));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @SuppressFBWarnings(value = "BC_UNCONFIRMED_CAST",
-            justification = "Node type is used in place of instanceof for the switch")
+    @SuppressFBWarnings(value = "BC_UNCONFIRMED_CAST", justification = "Node type is used in place of instanceof for the switch")
     @Override
     public Result test(JsonNode json) {
-        switch (json.getNodeType()) {
-          case ARRAY:
-              ArrayNode arrayNode = (ArrayNode) json;
-              return new Result(describe(), "Array of size " + arrayNode.size(), testNumber(arrayNode.size()));
-          case OBJECT:
-              ObjectNode objectNode = (ObjectNode) json;
-              return new Result(describe(), "Object of size " + objectNode.size(), testNumber(objectNode.size()));
-          case STRING:
-              return new Result(describe(), "Text of length " + json.asText().length(),
-                  testNumber(json.asText().length()));
-          default:
-              return new Result(describe(), json.getNodeType().toString(), false);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean testNumber(int number) {
@@ -59,6 +47,6 @@ public class HasSize implements Condition {
 
     @Override
     public String describe() {
-        return "string, array or object where size " + sizeCondition.describe();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

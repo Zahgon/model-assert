@@ -9,6 +9,7 @@ import uk.org.webcompere.modelassert.json.Result;
  * out the likely type of node from the input.
  */
 public class HasValueWithLooseType implements Condition {
+
     private Object expected;
 
     /**
@@ -21,35 +22,11 @@ public class HasValueWithLooseType implements Condition {
 
     @Override
     public Result test(JsonNode node) {
-        String was = node.toString();
-        if (expected == null && node.isNull()) {
-            return new Result(describe(), was, true);
-        }
-
-        if (expected == null) {
-            return new Result(describe(), was, false);
-        }
-
-        if (expected instanceof Number) {
-            if (node.isNumber()) {
-                return new Result(describe(), was, node.numberValue().equals(expected));
-            }
-            return new Result(describe(), was, false);
-        }
-
-        if (expected instanceof String && node.isTextual()) {
-            return new Result(describe(), was, node.textValue().equals(expected));
-        }
-
-        if (expected instanceof Boolean && node.isBoolean()) {
-            return new Result(describe(), was, node.booleanValue() == (Boolean)expected);
-        }
-
-        return new Result(describe(), was, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String describe() {
-        return "is equal to " + expected;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

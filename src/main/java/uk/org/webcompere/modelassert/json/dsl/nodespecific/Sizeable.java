@@ -4,10 +4,10 @@ import uk.org.webcompere.modelassert.json.condition.HasSize;
 import uk.org.webcompere.modelassert.json.condition.IsEmpty;
 import uk.org.webcompere.modelassert.json.dsl.Satisfies;
 import uk.org.webcompere.modelassert.json.impl.CoreJsonAssertion;
-
 import static uk.org.webcompere.modelassert.json.condition.Not.not;
 
 public interface Sizeable<A> extends Satisfies<A> {
+
     /**
      * Depending on the type of node, this will detect <em>emptiness</em>.<br>
      * <em>Warning!</em> this is best used prefixed with a type assertion so know we have
@@ -15,7 +15,7 @@ public interface Sizeable<A> extends Satisfies<A> {
      * @return the {@link CoreJsonAssertion} for fluent assertions, with this condition added
      */
     default A isEmpty() {
-        return satisfies(new IsEmpty());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -26,7 +26,7 @@ public interface Sizeable<A> extends Satisfies<A> {
      * @return the {@link CoreJsonAssertion} for fluent assertions, with this condition added
      */
     default A isNotEmpty() {
-        return satisfies(not(new IsEmpty()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -34,7 +34,7 @@ public interface Sizeable<A> extends Satisfies<A> {
      * @return the {@link CoreJsonAssertion} for fluent assertions, with this condition added
      */
     default A hasSize(int expected) {
-        return satisfies(new HasSize(expected));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -43,6 +43,6 @@ public interface Sizeable<A> extends Satisfies<A> {
      * @return the {@link CoreJsonAssertion} for fluent assertions, with this condition added
      */
     default NumberComparisonDsl<A> size() {
-        return HasSize.sizeOf(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

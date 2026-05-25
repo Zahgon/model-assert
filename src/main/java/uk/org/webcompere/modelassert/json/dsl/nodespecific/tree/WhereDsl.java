@@ -5,12 +5,10 @@ import uk.org.webcompere.modelassert.json.condition.tree.PathRule;
 import uk.org.webcompere.modelassert.json.condition.tree.TreeComparisonCondition;
 import uk.org.webcompere.modelassert.json.condition.tree.TreeRule;
 import uk.org.webcompere.modelassert.json.dsl.Satisfies;
-
 import java.util.LinkedList;
 import java.util.List;
 import java.util.function.UnaryOperator;
 import java.util.regex.Pattern;
-
 import static uk.org.webcompere.modelassert.json.condition.Not.not;
 
 /**
@@ -18,7 +16,9 @@ import static uk.org.webcompere.modelassert.json.condition.Not.not;
  * @param <A> the type of assertion this belongs to
  */
 public class WhereDsl<A> implements IsEqualToDsl<A> {
+
     private Satisfies<A> coreAssertion;
+
     private List<PathRule> rules = new LinkedList<>();
 
     /**
@@ -34,7 +34,7 @@ public class WhereDsl<A> implements IsEqualToDsl<A> {
      * @return <code>this</code> for fluent calling
      */
     public WhereDsl<A> keysInAnyOrder() {
-        return pathRule(new PathRule(TreeRule.IGNORE_KEY_ORDER));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -42,7 +42,7 @@ public class WhereDsl<A> implements IsEqualToDsl<A> {
      * @return <code>this</code> for fluent calling
      */
     public WhereDsl<A> objectContains() {
-        return pathRule(new PathRule(TreeRule.OBJECT_CONTAINS));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -50,7 +50,7 @@ public class WhereDsl<A> implements IsEqualToDsl<A> {
      * @return <code>this</code> for fluent calling
      */
     public WhereDsl<A> arrayInAnyOrder() {
-        return pathRule(new PathRule(TreeRule.IGNORE_ARRAY_ORDER));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,7 +58,7 @@ public class WhereDsl<A> implements IsEqualToDsl<A> {
      * @return <code>this</code> for fluent calling
      */
     public WhereDsl<A> arrayContains() {
-        return pathRule(new PathRule(TreeRule.ARRAY_CONTAINS));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,7 +67,7 @@ public class WhereDsl<A> implements IsEqualToDsl<A> {
      * @return the {@link WhereDsl} for further customisation
      */
     public WhereDsl<A> configuredBy(UnaryOperator<WhereDsl<A>> configurer) {
-        return configurer.apply(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,8 +76,7 @@ public class WhereDsl<A> implements IsEqualToDsl<A> {
      * @return <code>this</code> for fluent calling
      */
     WhereDsl<A> pathRule(PathRule pathRule) {
-        rules.add(pathRule);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,7 +91,7 @@ public class WhereDsl<A> implements IsEqualToDsl<A> {
      * @return the {@link PathDsl} to complete specialising what to do at that path instead of the defaults
      */
     public PathDsl<A> path(Object pathStart, Object... pathRemainder) {
-        return new PathDsl<>(this, pathStart, pathRemainder);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,17 +101,16 @@ public class WhereDsl<A> implements IsEqualToDsl<A> {
      * @return the {@link PathDsl} to complete specialising what to do at that path instead of the defaults
      */
     public PathDsl<A> at(String jsonPointer) {
-        return PathDsl.fromJsonPointer(this, jsonPointer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public A isEqualTo(TreeComparisonCondition condition) {
-        return coreAssertion.satisfies(condition.withRules(rules));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public A isNotEqualTo(TreeComparisonCondition condition) {
-        return coreAssertion.satisfies(not(condition.withRules(rules)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

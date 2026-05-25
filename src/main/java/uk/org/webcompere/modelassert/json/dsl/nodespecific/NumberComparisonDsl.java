@@ -5,7 +5,6 @@ import uk.org.webcompere.modelassert.json.Condition;
 import uk.org.webcompere.modelassert.json.condition.NumberCondition;
 import uk.org.webcompere.modelassert.json.condition.PredicateWrappedCondition;
 import uk.org.webcompere.modelassert.json.dsl.Satisfies;
-
 import static uk.org.webcompere.modelassert.json.condition.NumberCondition.Comparison.*;
 
 /**
@@ -13,13 +12,14 @@ import static uk.org.webcompere.modelassert.json.condition.NumberCondition.Compa
  * @param <A> the assertion type
  */
 public interface NumberComparisonDsl<A> extends Satisfies<A> {
+
     /**
      * Assert that the value is a number, meeting an additional condition
      * @param condition the number condition
      * @return the assertion for fluent assertions, with this condition added
      */
     default A satisfiesNumberCondition(Condition condition) {
-        return satisfies(new PredicateWrappedCondition("Number", JsonNode::isNumber, condition));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -28,7 +28,7 @@ public interface NumberComparisonDsl<A> extends Satisfies<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isGreaterThan(Number number) {
-        return satisfiesNumberCondition(new NumberCondition<>(number, GREATER_THAN));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -37,7 +37,7 @@ public interface NumberComparisonDsl<A> extends Satisfies<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isGreaterThanOrEqualTo(Number number) {
-        return satisfiesNumberCondition(new NumberCondition<>(number, GREATER_THAN_OR_EQUAL));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -46,7 +46,7 @@ public interface NumberComparisonDsl<A> extends Satisfies<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isLessThan(Number number) {
-        return satisfiesNumberCondition(new NumberCondition<>(number, LESS_THAN));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,7 +55,7 @@ public interface NumberComparisonDsl<A> extends Satisfies<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isLessThanOrEqualTo(Number number) {
-        return satisfiesNumberCondition(new NumberCondition<>(number, LESS_THAN_OR_EQUAL));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,8 +65,7 @@ public interface NumberComparisonDsl<A> extends Satisfies<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isBetween(Number firstInclusive, Number lastInclusive) {
-        return satisfiesNumberCondition(new NumberCondition<>(firstInclusive, GREATER_THAN_OR_EQUAL)
-            .and(new NumberCondition<>(lastInclusive, LESS_THAN_OR_EQUAL)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,6 +73,6 @@ public interface NumberComparisonDsl<A> extends Satisfies<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isZero() {
-        return satisfiesNumberCondition(new NumberCondition<>(0, EQUAL_TO));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

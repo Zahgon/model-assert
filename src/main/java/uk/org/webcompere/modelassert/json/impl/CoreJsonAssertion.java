@@ -10,10 +10,8 @@ import uk.org.webcompere.modelassert.json.Result;
 import uk.org.webcompere.modelassert.json.condition.JsonIsNotNull;
 import uk.org.webcompere.modelassert.json.dsl.JsonNodeAssertDsl;
 import uk.org.webcompere.modelassert.json.dsl.Satisfies;
-
 import java.util.LinkedList;
 import java.util.List;
-
 import static java.util.stream.Collectors.joining;
 
 /**
@@ -22,10 +20,10 @@ import static java.util.stream.Collectors.joining;
  * @param <T> the type of JSON source - e.g. String or File
  * @param <A> the type of the assertion subclass, into which the fluent methods cast <code>this</code>
  */
-public abstract class CoreJsonAssertion<T, A extends CoreJsonAssertion<T, A>> extends BaseMatcher<T>
-        implements JsonNodeAssertDsl<A>, Satisfies<A> {
+public abstract class CoreJsonAssertion<T, A extends CoreJsonAssertion<T, A>> extends BaseMatcher<T> implements JsonNodeAssertDsl<A>, Satisfies<A> {
 
     private JsonProvider<T> jsonProvider;
+
     private List<Condition> conditions = new LinkedList<>();
 
     protected CoreJsonAssertion(JsonProvider<T> jsonProvider) {
@@ -35,41 +33,30 @@ public abstract class CoreJsonAssertion<T, A extends CoreJsonAssertion<T, A>> ex
 
     @Override
     public A satisfies(Condition condition) {
-        conditions.add(condition);
-        return assertion();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     A assertion() {
-        return (A)this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // hamcrest doesn't provide type safety but this object is constrained by generics
     @Override
-    @SuppressWarnings({"unchecked", "java:S1905"})
+    @SuppressWarnings({ "unchecked", "java:S1905" })
     public boolean matches(Object item) {
-        JsonNode jsonNode = jsonProvider.jsonFrom((T)item);
-        return conditions.stream()
-                .map(condition -> condition.test(jsonNode))
-                .allMatch(Result::isPassed);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void describeTo(Description description) {
-        description.appendText(conditions.stream()
-                .map(Condition::describe)
-                .collect(joining("\n")));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    @SuppressWarnings({"unchecked", "java:S1905"})
+    @SuppressWarnings({ "unchecked", "java:S1905" })
     public void describeMismatch(Object item, Description description) {
-        JsonNode jsonNode = jsonProvider.jsonFrom((T)item);
-        description.appendText(conditions.stream()
-                .map(condition -> condition.test(jsonNode))
-                .filter(res -> !res.isPassed())
-                .map(res -> res.getCondition() + " was " + res.getWas())
-                .collect(joining("\n")));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,6 +65,6 @@ public abstract class CoreJsonAssertion<T, A extends CoreJsonAssertion<T, A>> ex
      * @return this as an argument matcher
      */
     public ArgumentMatcher<T> toArgumentMatcher() {
-        return this::matches;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

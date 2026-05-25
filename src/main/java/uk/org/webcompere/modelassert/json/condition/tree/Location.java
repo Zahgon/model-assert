@@ -5,13 +5,13 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-
 import static java.util.stream.Collectors.joining;
 
 /**
  * Describes the JSON pointer up to a position in the tree
  */
 public class Location {
+
     private List<String> path;
 
     /**
@@ -22,8 +22,7 @@ public class Location {
     }
 
     private Location(List<String> pathSoFar, String child) {
-        this.path = Stream.concat(pathSoFar.stream(), Stream.of(child))
-            .collect(Collectors.toCollection(LinkedList::new));
+        this.path = Stream.concat(pathSoFar.stream(), Stream.of(child)).collect(Collectors.toCollection(LinkedList::new));
     }
 
     private Location(List<String> path) {
@@ -36,7 +35,7 @@ public class Location {
      * @return a new {@link Location} with the child attached
      */
     public Location child(String child) {
-        return new Location(path, child);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,13 +43,12 @@ public class Location {
      * @return the remainder of the location
      */
     public Location peelOffFirst() {
-        return new Location(path.subList(1, path.size()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public String toString() {
-        return path.stream().collect(joining("/", "/", ""));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,7 +56,7 @@ public class Location {
      * @return true if there's no path in here
      */
     public boolean isEmpty() {
-        return path.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,6 +64,6 @@ public class Location {
      * @return the first part of the path or <code>null</code> if there isn't any
      */
     public String first() {
-        return !path.isEmpty() ? path.get(0) : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

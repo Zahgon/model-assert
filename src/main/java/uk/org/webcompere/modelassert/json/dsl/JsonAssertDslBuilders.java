@@ -10,7 +10,9 @@ public class JsonAssertDslBuilders {
      * @param <A> the type of assertion
      */
     public static class At<A> implements JsonNodeAssertDsl<A> {
+
         private Satisfies<A> satisfies;
+
         private String path;
 
         /**
@@ -26,7 +28,7 @@ public class JsonAssertDslBuilders {
 
         @Override
         public A satisfies(Condition condition) {
-            return satisfies.satisfies(new JsonAt(path, condition));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

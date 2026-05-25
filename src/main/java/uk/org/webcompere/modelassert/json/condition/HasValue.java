@@ -3,7 +3,6 @@ package uk.org.webcompere.modelassert.json.condition;
 import com.fasterxml.jackson.databind.JsonNode;
 import uk.org.webcompere.modelassert.json.Condition;
 import uk.org.webcompere.modelassert.json.Result;
-
 import java.util.Objects;
 import java.util.function.Function;
 
@@ -12,7 +11,9 @@ import java.util.function.Function;
  * @param <V> the type of value
  */
 public class HasValue<V> implements Condition {
+
     private Function<JsonNode, V> valueExtractor;
+
     private V expected;
 
     /**
@@ -27,12 +28,11 @@ public class HasValue<V> implements Condition {
 
     @Override
     public Result test(JsonNode json) {
-        V extracted = valueExtractor.apply(json);
-        return new Result(describe(), extracted.toString(), Objects.equals(expected, extracted));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String describe() {
-        return "equal to " + expected.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

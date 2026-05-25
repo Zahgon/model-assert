@@ -1,7 +1,6 @@
 package uk.org.webcompere.modelassert.json;
 
 import uk.org.webcompere.modelassert.json.impl.MemoizedSupplier;
-
 import java.util.function.Supplier;
 
 /**
@@ -9,8 +8,11 @@ import java.util.function.Supplier;
  * with some explanation of why
  */
 public class Result {
+
     private MemoizedSupplier<String> conditionSupplier;
+
     private String was;
+
     private boolean isPassed;
 
     /**
@@ -38,7 +40,7 @@ public class Result {
     }
 
     public String getCondition() {
-        return conditionSupplier.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -47,9 +49,7 @@ public class Result {
      * @return this for fluent calls
      */
     public Result withPreCondition(String condition) {
-        Supplier<String> previousSupplier = conditionSupplier;
-        this.conditionSupplier = MemoizedSupplier.of(() -> condition + " " + previousSupplier.get());
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,16 +58,15 @@ public class Result {
      * @return this for fluent calls
      */
     public Result withNewDescription(String condition) {
-        this.conditionSupplier = MemoizedSupplier.of(() -> condition);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getWas() {
-        return was;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isPassed() {
-        return isPassed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,7 +74,6 @@ public class Result {
      * @return this for fluent calls
      */
     public Result invert() {
-        isPassed = !isPassed;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -8,17 +8,18 @@ import uk.org.webcompere.modelassert.json.Result;
  * Inverts a condition. Create using the {@link Not#not(Condition)} factory method
  */
 public class Not implements Condition {
+
     private static final String NOT_PREFIX = "not";
+
     private Condition delegate;
 
     public static Not not(Condition condition) {
-        return new Not(condition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Not(Condition delegate) {
         this.delegate = delegate;
     }
-
 
     /**
      * Execute the test of the condition
@@ -28,9 +29,7 @@ public class Not implements Condition {
      */
     @Override
     public Result test(JsonNode json) {
-        return delegate.test(json)
-                .invert()
-                .withPreCondition(NOT_PREFIX);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -40,6 +39,6 @@ public class Not implements Condition {
      */
     @Override
     public String describe() {
-        return NOT_PREFIX + " " + delegate.describe();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

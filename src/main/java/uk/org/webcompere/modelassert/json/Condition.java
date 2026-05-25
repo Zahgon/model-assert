@@ -3,7 +3,6 @@ package uk.org.webcompere.modelassert.json;
 import com.fasterxml.jackson.databind.JsonNode;
 import uk.org.webcompere.modelassert.json.condition.AndCondition;
 import uk.org.webcompere.modelassert.json.condition.OrCondition;
-
 import static uk.org.webcompere.modelassert.json.condition.Not.not;
 
 /**
@@ -31,7 +30,7 @@ public interface Condition {
      * @return the combined condition
      */
     default Condition and(Condition other) {
-        return new AndCondition(this, other);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -41,7 +40,7 @@ public interface Condition {
      * @return the combined condition
      */
     default Condition or(Condition other) {
-        return new OrCondition(this, other);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -49,6 +48,6 @@ public interface Condition {
      * @return the opposite of the condition
      */
     default Condition inverted() {
-        return not(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

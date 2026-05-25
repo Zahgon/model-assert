@@ -4,12 +4,10 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import uk.org.webcompere.modelassert.json.Condition;
 import uk.org.webcompere.modelassert.json.Result;
-
 import java.util.*;
 import java.util.function.Supplier;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
-
 import static java.util.stream.Collectors.joining;
 import static java.util.stream.Collectors.toList;
 
@@ -17,8 +15,11 @@ import static java.util.stream.Collectors.toList;
  * Loose array comparison
  */
 public class LooseComparison {
+
     private static class Match {
+
         private int index;
+
         private Set<Integer> counterPartIndices = new HashSet<>();
 
         public Match(int index) {
@@ -26,33 +27,33 @@ public class LooseComparison {
         }
 
         public int size() {
-            return counterPartIndices.size();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int getIndex() {
-            return index;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void add(int counterPart) {
-            counterPartIndices.add(counterPart);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void remove(int counterPart) {
-            counterPartIndices.remove(counterPart);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Stream<Integer> streamCounterparts() {
-            return counterPartIndices.stream();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean contains(int counterpart) {
-            return counterPartIndices.contains(counterpart);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private List<ArrayElementCondition> arrayElementConditions;
-    private Supplier<String> description;
 
+    private Supplier<String> description;
 
     @SuppressFBWarnings("EI_EXPOSE_REP2")
     public LooseComparison(List<ArrayElementCondition> arrayElementConditions, Supplier<String> description) {
@@ -67,10 +68,7 @@ public class LooseComparison {
      * @return a new {@link LooseComparison}
      */
     public static LooseComparison fromConditions(List<Condition> arrayElementConditions, Supplier<String> description) {
-        return new LooseComparison(arrayElementConditions.stream()
-            .map(ArrayElementConditionAdapter::new)
-            .collect(toList()),
-            description);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,53 +77,25 @@ public class LooseComparison {
      * @return the result of comparison
      */
     public Result looseComparison(ArrayNode arrayNode) {
-        // each criterion may match many other elements
-        // try them all out
-        List<Match> matches = IntStream.range(0, arrayElementConditions.size())
-            .mapToObj(index -> calcMatches(index, arrayNode))
-            .collect(toList());
-
-        while (!matches.isEmpty()) {
-            matches.sort(Comparator.comparing(Match::size));
-            if (matches.get(0).size() == 0) {
-                return explainMismatches(matches);
-            }
-
-            removeLeastOccurringCounterpart(matches);
-        }
-
-        return new Result(describe(), "all matched", true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void removeLeastOccurringCounterpart(List<Match> matches) {
         Multiset<Integer> multiset = new Multiset<>();
-        matches.stream().flatMap(Match::streamCounterparts)
-            .forEach(multiset::add);
-
+        matches.stream().flatMap(Match::streamCounterparts).forEach(multiset::add);
         // least frequently occurring item
-        int leastFoundIndex = multiset.entries().min(Map.Entry.comparingByValue())
-            .map(Map.Entry::getKey)
-            .orElseThrow(() -> new IllegalStateException("Cannot have no elements"));
-
+        int leastFoundIndex = multiset.entries().min(Map.Entry.comparingByValue()).map(Map.Entry::getKey).orElseThrow(() -> new IllegalStateException("Cannot have no elements"));
         // now let's find the smallest match of this
-        Match smallestMatch = matches.stream()
-            .filter(match -> match.contains(leastFoundIndex)).min(Comparator.comparing(Match::size))
-            .orElseThrow(() -> new IllegalStateException("Cannot have no elements"));
-
+        Match smallestMatch = matches.stream().filter(match -> match.contains(leastFoundIndex)).min(Comparator.comparing(Match::size)).orElseThrow(() -> new IllegalStateException("Cannot have no elements"));
         // we can remove this one
         matches.remove(smallestMatch);
-
         // then take the least found index out of the remainder
         matches.forEach(match -> match.remove(leastFoundIndex));
     }
 
     private Result explainMismatches(List<Match> matches) {
         matches.sort(Comparator.comparing(Match::getIndex));
-        return new Result(describe(), "No matches for:\n" + matches.stream()
-            .filter(match -> match.size() == 0)
-            .map(match -> "Index " + match.getIndex() + ": " +
-                arrayElementConditions.get(match.getIndex()).describe())
-            .collect(joining("\n")), false);
+        return new Result(describe(), "No matches for:\n" + matches.stream().filter(match -> match.size() == 0).map(match -> "Index " + match.getIndex() + ": " + arrayElementConditions.get(match.getIndex()).describe()).collect(joining("\n")), false);
     }
 
     private Match calcMatches(int index, ArrayNode arrayNode) {

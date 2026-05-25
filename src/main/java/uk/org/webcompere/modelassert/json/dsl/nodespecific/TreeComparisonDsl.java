@@ -4,7 +4,6 @@ import uk.org.webcompere.modelassert.json.condition.tree.TreeComparisonCondition
 import uk.org.webcompere.modelassert.json.dsl.Satisfies;
 import uk.org.webcompere.modelassert.json.dsl.nodespecific.tree.IsEqualToDsl;
 import uk.org.webcompere.modelassert.json.dsl.nodespecific.tree.WhereDsl;
-
 import static uk.org.webcompere.modelassert.json.condition.Not.not;
 
 /**
@@ -14,14 +13,14 @@ import static uk.org.webcompere.modelassert.json.condition.Not.not;
 public interface TreeComparisonDsl<A> extends Satisfies<A>, IsEqualToDsl<A> {
 
     default A isEqualTo(TreeComparisonCondition condition) {
-        return satisfies(condition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default A isNotEqualTo(TreeComparisonCondition condition) {
-        return satisfies(not(condition));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default WhereDsl<A> where() {
-        return new WhereDsl<>(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

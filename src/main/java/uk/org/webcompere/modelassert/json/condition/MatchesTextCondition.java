@@ -3,7 +3,6 @@ package uk.org.webcompere.modelassert.json.condition;
 import com.fasterxml.jackson.databind.JsonNode;
 import uk.org.webcompere.modelassert.json.Condition;
 import uk.org.webcompere.modelassert.json.Result;
-
 import java.util.function.Predicate;
 import java.util.regex.Pattern;
 
@@ -11,7 +10,9 @@ import java.util.regex.Pattern;
  * A text node matches a regular expression
  */
 public class MatchesTextCondition implements Condition {
+
     private Predicate<String> predicate;
+
     private String conditionName;
 
     /**
@@ -48,8 +49,7 @@ public class MatchesTextCondition implements Condition {
      * @return a new {@link MatchesTextCondition} condition
      */
     public static MatchesTextCondition textContains(String contains) {
-        return new MatchesTextCondition(Pattern.compile(".*" + Pattern.quote(contains) + ".*"),
-            "Text contains " + contains);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,8 +58,7 @@ public class MatchesTextCondition implements Condition {
      * @return a new {@link MatchesTextCondition} condition
      */
     public static MatchesTextCondition textStartsWith(String substring) {
-        return new MatchesTextCondition(Pattern.compile(Pattern.quote(substring) + ".*"),
-            "Text starts with " + substring);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,7 +67,7 @@ public class MatchesTextCondition implements Condition {
      * @return a new {@link MatchesTextCondition} condition
      */
     public static MatchesTextCondition textMatches(Pattern pattern) {
-        return new MatchesTextCondition(pattern);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,12 +78,7 @@ public class MatchesTextCondition implements Condition {
      */
     @Override
     public Result test(JsonNode json) {
-        if (!json.isTextual()) {
-            return new Result(describe(), json.getNodeType().toString(), false);
-        }
-
-        String text = json.asText();
-        return new Result(describe(), text, predicate.test(text));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,6 +88,6 @@ public class MatchesTextCondition implements Condition {
      */
     @Override
     public String describe() {
-        return conditionName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

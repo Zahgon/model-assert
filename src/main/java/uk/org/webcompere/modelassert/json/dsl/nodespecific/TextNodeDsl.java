@@ -7,10 +7,8 @@ import uk.org.webcompere.modelassert.json.condition.IsEmpty;
 import uk.org.webcompere.modelassert.json.condition.MatchesTextCondition;
 import uk.org.webcompere.modelassert.json.condition.PredicateWrappedCondition;
 import uk.org.webcompere.modelassert.json.dsl.Satisfies;
-
 import java.util.function.Predicate;
 import java.util.regex.Pattern;
-
 import static uk.org.webcompere.modelassert.json.condition.Not.not;
 
 /**
@@ -18,13 +16,14 @@ import static uk.org.webcompere.modelassert.json.condition.Not.not;
  * @param <A> the final assertion
  */
 public interface TextNodeDsl<A> extends Satisfies<A>, Sizeable<A> {
+
     /**
      * Assert that the value is text, meeting an additional condition
      * @param condition the number condition
      * @return the assertion for fluent assertions, with this condition added
      */
     default A satisfiesTextCondition(Condition condition) {
-        return satisfies(new PredicateWrappedCondition("Text", JsonNode::isTextual, condition));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -33,7 +32,7 @@ public interface TextNodeDsl<A> extends Satisfies<A>, Sizeable<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A matches(Pattern regex) {
-        return satisfiesTextCondition(new MatchesTextCondition(regex));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -42,7 +41,7 @@ public interface TextNodeDsl<A> extends Satisfies<A>, Sizeable<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A matches(String regex) {
-        return satisfiesTextCondition(new MatchesTextCondition(Pattern.compile(regex)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -52,7 +51,7 @@ public interface TextNodeDsl<A> extends Satisfies<A>, Sizeable<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A textMatches(String conditionName, Predicate<String> predicate) {
-        return satisfiesTextCondition(new MatchesTextCondition(conditionName, predicate));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,7 +60,7 @@ public interface TextNodeDsl<A> extends Satisfies<A>, Sizeable<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isText(String text) {
-        return satisfiesTextCondition(new HasValue<>(JsonNode::asText, text));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,7 +69,7 @@ public interface TextNodeDsl<A> extends Satisfies<A>, Sizeable<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isNotText(String text) {
-        return satisfiesTextCondition(not(new HasValue<>(JsonNode::asText, text)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,7 +77,7 @@ public interface TextNodeDsl<A> extends Satisfies<A>, Sizeable<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isEmptyText() {
-        return satisfiesTextCondition(new IsEmpty());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,7 +85,7 @@ public interface TextNodeDsl<A> extends Satisfies<A>, Sizeable<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A isNotEmptyText() {
-        return satisfiesTextCondition(not(new IsEmpty()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -95,7 +94,7 @@ public interface TextNodeDsl<A> extends Satisfies<A>, Sizeable<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A textContains(String substring) {
-        return satisfiesTextCondition(MatchesTextCondition.textContains(substring));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,7 +103,7 @@ public interface TextNodeDsl<A> extends Satisfies<A>, Sizeable<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A textDoesNotContain(String substring) {
-        return satisfiesTextCondition(not(MatchesTextCondition.textContains(substring)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,7 +112,7 @@ public interface TextNodeDsl<A> extends Satisfies<A>, Sizeable<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A textStartsWith(String substring) {
-        return satisfiesTextCondition(MatchesTextCondition.textStartsWith(substring));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,6 +121,6 @@ public interface TextNodeDsl<A> extends Satisfies<A>, Sizeable<A> {
      * @return the assertion for fluent assertions, with this condition added
      */
     default A textDoesNotStartWith(String substring) {
-        return satisfiesTextCondition(not(MatchesTextCondition.textStartsWith(substring)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
